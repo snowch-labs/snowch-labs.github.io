@@ -7,7 +7,7 @@ color-scheme:light dark;font:106%/1.55 system-ui,sans-serif;color:var(--ink);bac
 body{max-width:56rem;margin:auto;padding:0 clamp(.75rem,4vw,3rem);overflow-wrap:break-word}
 a{color:var(--accent);font-weight:650}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-p{margin:.4rem 0}
+p{margin:.4rem 0;text-wrap:pretty}
 h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.2;letter-spacing:-.02em;margin:1.6rem 0;text-wrap:balance}
 h2{font-size:1.25rem;line-height:1.3;margin:0}
 .small,footer{font-size:.9rem;color:var(--muted)}
