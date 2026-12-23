@@ -35,6 +35,7 @@ for (const seconds of [0, 15, 30, 60, 120, 240, 420]) {
   found = await problems();
   if (!found.length) break;
   if (await movedOn()) {
+    for (const address of found) console.log(`::warning::Not as expected: ${address}`);
     console.log('main has a newer commit. The run for that commit checks the site.');
     process.exit(0);
   }
