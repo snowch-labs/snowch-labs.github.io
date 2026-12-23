@@ -18,12 +18,26 @@ async function problems() {
   for (const [, address] of fs.readFileSync(new URL('index.html', site), 'utf8').matchAll(/href="\/([^"]+\/)"/g)) await look(ROOT + address, ({status}) => status !== 200);
   return found;
 }
+// A newer commit on main has a run of its own, and that run checks the site. If GitHub does not
+// answer, this check goes on.
+async function movedOn() {
+  const {GITHUB_REPOSITORY, GITHUB_SHA, GH_TOKEN} = process.env;
+  if (!GITHUB_SHA) return false;
+  try {
+    const reply = await fetch(`https://api.github.com/repos/${GITHUB_REPOSITORY}/git/ref/heads/main`, {headers: {authorization: `Bearer ${GH_TOKEN}`}, signal: AbortSignal.timeout(30_000)});
+    return reply.ok && (await reply.json()).object.sha !== GITHUB_SHA;
+  } catch { return false; }
+}
 let found;
 // Pages can serve old files for some minutes.
 for (const seconds of [0, 15, 30, 60, 120, 240, 420]) {
   await new Promise(done => setTimeout(done, seconds * 1000));
   found = await problems();
   if (!found.length) break;
+  if (await movedOn()) {
+    console.log('main has a newer commit. The run for that commit checks the site.');
+    process.exit(0);
+  }
 }
 if (found.length) { console.error('These addresses do not answer as they should:\n' + found.join('\n')); process.exit(1); }
 console.log('Every file and every course answers as it should.');
