@@ -47,7 +47,7 @@ function faults() {
     await page.goto(root + address, {waitUntil: 'networkidle'});
     return {context, page, seen, errors, counts: () => page.locator('[data-course]').allTextContents()};
   }
-  const good = {'c-foundry': '{"chapters": {"ready": 2, "planned": 68}}', 'riscv-assembly-lab': '{"chapters": {"ready": 5, "planned": 16}}'};
+  const good = {'c-foundry': '{"chapters": {"ready": 2, "planned": 68}}', 'riscv-assembly-lab': '{"chapters": {"ready": 5, "planned": 16}}', 'gpu-python-lab': '{"chapters": {"ready": 1, "planned": 30}}'};
   try {
     for (const colorScheme of ['light', 'dark']) for (const width of [320, 390, 820, 1200]) for (const address of ['', 'no/such/page']) {
       const {context, page, seen, errors} = await open(address, {colorScheme, viewport: {width, height: 844}, deviceScaleFactor: 2}, good);
@@ -65,21 +65,21 @@ function faults() {
     console.log('ok   layout, touch size, contrast, text at 200 %, no other site, nothing kept');
 
     let opened = await open('', {}, good);
-    assert.deepEqual(await opened.counts(), ['2 chapters ready. More are planned.', '5 chapters ready. More are planned.']);
+    assert.deepEqual(await opened.counts(), ['2 chapters ready. More are planned.', '5 chapters ready. More are planned.', '1 chapter ready. More are planned.']);
     const focus = [];
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 7; i++) {
       await opened.page.keyboard.press('Tab');
       focus.push(await opened.page.evaluate(() => { const style = getComputedStyle(document.activeElement); return [document.activeElement.getAttribute('href'), style.outlineStyle, style.outlineWidth].join(' '); }));
     }
-    assert.deepEqual(focus, ['/', '/c-foundry/', '/riscv-assembly-lab/', 'https://github.com/snowch-labs/snowch-labs.github.io', '/LICENSE.txt', '/course-and-lab-shared/'].map(href => `${href} solid 3px`));
-    assert.deepEqual(await opened.page.getByRole('link', {name: /^Start /}).evaluateAll(links => links.map(link => link.ariaLabel)), ['Start C Foundry', 'Start RISC-V Assembly']);
+    assert.deepEqual(focus, ['/', '/c-foundry/', '/riscv-assembly-lab/', '/gpu-python-lab/', 'https://github.com/snowch-labs/snowch-labs.github.io', '/LICENSE.txt', '/course-and-lab-shared/'].map(href => `${href} solid 3px`));
+    assert.deepEqual(await opened.page.getByRole('link', {name: /^Start /}).evaluateAll(links => links.map(link => link.ariaLabel)), ['Start C Foundry', 'Start RISC-V Assembly', 'Start GPU Programming in Python']);
     await opened.context.close();
     console.log('ok   counts, and every link by keyboard with a visible focus');
 
     for (const [answers, wanted] of [
-      [{}, [FALLBACK, FALLBACK]],
-      [{'c-foundry': 'no network', 'riscv-assembly-lab': '<html>'}, [FALLBACK, FALLBACK]],
-      [{'c-foundry': '{"chapters": {"ready": "2"}}', 'riscv-assembly-lab': good['riscv-assembly-lab']}, [FALLBACK, '5 chapters ready. More are planned.']],
+      [{}, [FALLBACK, FALLBACK, FALLBACK]],
+      [{'c-foundry': 'no network', 'riscv-assembly-lab': '<html>'}, [FALLBACK, FALLBACK, FALLBACK]],
+      [{'c-foundry': '{"chapters": {"ready": "2"}}', 'riscv-assembly-lab': good['riscv-assembly-lab']}, [FALLBACK, '5 chapters ready. More are planned.', FALLBACK]],
     ]) {
       opened = await open('', {}, answers);
       assert.deepEqual(await opened.counts(), wanted);
@@ -87,7 +87,7 @@ function faults() {
       await opened.context.close();
     }
     opened = await open('', {javaScriptEnabled: false}, good);
-    assert.deepEqual(await opened.counts(), [FALLBACK, FALLBACK]);
+    assert.deepEqual(await opened.counts(), [FALLBACK, FALLBACK, FALLBACK]);
     await opened.context.close();
     console.log('ok   without the numbers or without scripts, the text has no number');
   } finally {
