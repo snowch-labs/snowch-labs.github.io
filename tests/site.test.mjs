@@ -29,7 +29,7 @@ test('the approved words are on the page, and a planned course has no link', () 
   assert.ok(text.includes('Learn by running real programs in your browser. Nothing to install.</h1>'));
   assert.ok(text.includes('NVIDIA and CUDA are trademarks or registered trademarks of NVIDIA Corporation. This is an independent project. NVIDIA did not make it, does not sponsor it and does not endorse it.'));
   const cards = text.match(/<li class="card[^]*?<\/li>/g);
-  assert.equal(cards.length, 5);
+  assert.equal(cards.length, 6);
   for (const card of cards) assert.equal(card.includes('Planned'), !card.includes('<a '));
 });
 test('the count of chapters is shown only when the numbers make sense', () => {
