@@ -20,6 +20,7 @@ header{border-bottom:1px solid var(--line);padding:.4rem 0}
 .card>div{flex:1 1 min(16rem,100%);min-width:0}
 .card.planned{border-left-color:var(--edge)}
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.4rem 1.2rem;border:1px solid var(--accent);border-radius:.6rem;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none}
+.button.quiet{background:transparent;color:var(--accent)}
 .tag{display:inline-block;border:1px solid var(--edge);border-radius:1rem;padding:0 .6rem;margin-right:.3rem}
 .links{display:flex;flex-wrap:wrap;gap:0 1.5rem}
 .links a{display:inline-flex;align-items:center;min-height:44px}
