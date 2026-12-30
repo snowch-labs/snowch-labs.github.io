@@ -29,8 +29,14 @@ test('the approved words are on the page, and a planned course has no link', () 
   assert.ok(text.includes('Learn by running real programs in your browser. Nothing to install.</h1>'));
   assert.ok(text.includes('NVIDIA and CUDA are trademarks or registered trademarks of NVIDIA Corporation. This is an independent project. NVIDIA did not make it, does not sponsor it and does not endorse it.'));
   const cards = text.match(/<li class="card[^]*?<\/li>/g);
-  assert.equal(cards.length, 6);
-  for (const card of cards) assert.equal(card.includes('Planned'), !card.includes('<a '));
+  assert.equal(cards.length, 7);
+  // A planned course has no Start link. It may have one link, to the issue where people vote for it.
+  const vote = /<a class="button quiet" href="https:\/\/github\.com\/snowch-labs\/snowch-labs\.github\.io\/issues\/\d+" aria-label="Vote for [^"]+ on GitHub">Vote<\/a>/;
+  for (const card of cards) {
+    const planned = card.includes('Planned'), links = card.match(/<a /g)?.length ?? 0;
+    if (planned) assert.ok(links === 0 || links === 1 && vote.test(card), card);
+    else assert.ok(links > 0 && !vote.test(card), card);
+  }
 });
 test('the count of chapters is shown only when the numbers make sense', () => {
   assert.equal(sentence({chapters: {ready: 5, planned: 16}}), '5 chapters ready. More are planned.');

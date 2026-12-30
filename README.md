@@ -19,7 +19,8 @@ chapters, and shows no number.
 ## Add a course
 
 Copy a card in `site/index.html` and change its name, text and addresses. A planned course has
-no link. Then update the tests in `tests/`, which count the cards and the links, and the links in
+no Start link. It may have a Vote link to a public issue in this repository, where people
+give it a 👍 (see Distributed Systems Lab). Then update the tests in `tests/`, which count the cards and the links, and the links in
 `site/404.html`.
 
 ## Check a change
