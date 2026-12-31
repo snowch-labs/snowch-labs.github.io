@@ -67,11 +67,11 @@ function faults() {
     let opened = await open('', {}, good);
     assert.deepEqual(await opened.counts(), ['2 chapters ready. More are planned.', '5 chapters ready. More are planned.', '1 chapter ready. More are planned.', '1 chapter ready. More are planned.', FALLBACK, FALLBACK]);
     const focus = [];
-    for (let i = 0; i < 11; i++) {
+    for (let i = 0; i < 12; i++) {
       await opened.page.keyboard.press('Tab');
       focus.push(await opened.page.evaluate(() => { const style = getComputedStyle(document.activeElement); return [document.activeElement.getAttribute('href'), style.outlineStyle, style.outlineWidth].join(' '); }));
     }
-    assert.deepEqual(focus, ['/', '/c-foundry/', '/riscv-assembly-lab/', '/gpu-python-lab/', '/xv6-lab/', '/network-lab/', '/load-balancing-lab/', 'https://github.com/snowch-labs/snowch-labs.github.io/issues/9', 'https://github.com/snowch-labs/snowch-labs.github.io', '/LICENSE.txt', '/course-and-lab-shared/'].map(href => `${href} solid 3px`));
+    assert.deepEqual(focus, ['/', '/c-foundry/', '/riscv-assembly-lab/', '/gpu-python-lab/', '/xv6-lab/', '/network-lab/', '/load-balancing-lab/', 'https://github.com/snowch-labs/snowch-labs.github.io/issues/12', 'https://github.com/snowch-labs/snowch-labs.github.io/issues/9', 'https://github.com/snowch-labs/snowch-labs.github.io', '/LICENSE.txt', '/course-and-lab-shared/'].map(href => `${href} solid 3px`));
     assert.deepEqual(await opened.page.getByRole('link', {name: /^Start /}).evaluateAll(links => links.map(link => link.ariaLabel)), ['Start C Foundry', 'Start RISC-V Assembly', 'Start GPU Programming in Python', 'Start Operating Systems with xv6', 'Start Network Lab', 'Start Load Balancing Lab']);
     await opened.context.close();
     console.log('ok   counts, and every link by keyboard with a visible focus');
